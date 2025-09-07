@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 1-Configuração do MongoDB com Docker
 No arquivo docker-compose.yml, eu defini um serviço chamado mongodb.
 Usei a imagem oficial mongo:7.
@@ -78,3 +79,6 @@ Lê documentos
 Atualiza a Maria
 Deleta o Carlos
 Mostra os resultados no terminal
+=======
+# DOCKERFB
+>>>>>>> 9274c15463cb5b5c6998574339c15e2c5f141ffc
