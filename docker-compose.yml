@@ -1,0 +1,29 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: mongo_db
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+    volumes:
+      - mongo_data:/data/db
+
+  app:
+    build: .
+    container_name: mongo_app
+    depends_on:
+      - mongodb
+    environment:
+      MONGODB_URI: mongodb://root:example@mongodb:27017/?authSource=admin
+      DB_NAME: escola_db
+      COLLECTION_ALUNOS: alunos
+      COLLECTION_TURMAS: turmas
+      COLLECTION_CURSOS: cursos
+    volumes:
+      - ./app:/app
+    command: ["python", "main.py"]
+
+volumes:
+  mongo_data: {}
